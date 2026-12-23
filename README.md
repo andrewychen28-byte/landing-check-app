@@ -1,4 +1,4 @@
-# LandingCheck — Local iPhone Setup and First UI
+# LandingCheck App — Local iPhone Setup and First UI
 
 This guide helps student set up LandingCheck on their own Mac, create an iOS development build, run it on their own iPhone, and complete the first vibe-coding activity.
 
