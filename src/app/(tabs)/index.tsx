@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import { Link } from 'expo-router';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { SymbolView } from 'expo-symbols';
 
 export default function HomeScreen() {
-  const [showNotice, setShowNotice] = useState(false);
-
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -16,17 +15,19 @@ export default function HomeScreen() {
           <Text style={styles.description}>
             Analyze your basketball landings to understand your balance, alignment, and control.
           </Text>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setShowNotice(true)}
-            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
-            <Text style={styles.buttonText}>Start Analysis</Text>
-          </Pressable>
-          {showNotice && (
-            <Text accessibilityLiveRegion="polite" style={styles.notice}>
-              Landing analysis is coming soon.
-            </Text>
-          )}
+          <Link href="/camera" asChild>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Start Analysis"
+              style={styles.button}>
+              <SymbolView
+                tintColor="#FFFFFF"
+                name={{ ios: 'camera.fill', android: 'camera_alt', web: 'camera' }}
+                size={22}
+              />
+              <Text style={styles.buttonText}>Start Analysis</Text>
+            </Pressable>
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -72,28 +73,20 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   button: {
-    alignSelf: 'stretch',
+    width: '100%',
+    minHeight: 56,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 56,
+    gap: 10,
     paddingHorizontal: 24,
     paddingVertical: 16,
     borderRadius: 14,
     backgroundColor: '#C2410C',
   },
-  buttonPressed: {
-    backgroundColor: '#9A3412',
-    transform: [{ scale: 0.98 }],
-  },
   buttonText: {
     color: '#FFFFFF',
     fontSize: 17,
-    fontWeight: '700',
-  },
-  notice: {
-    color: '#4B5563',
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 16,
+    fontWeight: '800',
   },
 });

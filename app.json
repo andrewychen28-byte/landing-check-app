@@ -10,10 +10,11 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "supportsTablet": true,
-      "bundleIdentifier": "com.floranan.landchecking57"
+      "bundleIdentifier": "com.andrewchen.landchecking57",
+      "appleTeamId": "2ST2LMCAW3"
     },
     "android": {
-      "package": "com.floranan.landchecking57",
+      "package": "com.andrewchen.landchecking57",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -29,6 +30,14 @@
     "plugins": [
       "expo-router",
       [
+  "expo-build-properties",
+  {
+    "ios": {
+      "deploymentTarget": "17.0"
+    }
+  }
+],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
@@ -43,6 +52,21 @@
           "ios": {
             "enableSceneSupport": true
           }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "react-native-mediapipe-posedetection",
+        {
+          "assetsPaths": ["./assets/models/"]
         }
       ]
     ],
